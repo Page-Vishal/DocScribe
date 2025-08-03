@@ -1,0 +1,12 @@
+[project]
+name = "docscribe"
+version = "0.1.0"
+description = "AI-powered docstring generator"
+authors = [{ name = "Vishal Sigdel" }]
+dependencies = []
+
+[project.scripts]
+docscribe = "cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["docscribe"]
