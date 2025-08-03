@@ -1,21 +1,9 @@
-
 Remember to remove default from [here](./docscribe/cli/cli.py) in --fname
 
-pip install -e .
+# DocScribe: AI-Assisted Docstring Generator
 
-docscribe/
-├── docscribe/
-│   ├── __init__.py
-│   ├── cli.py              # CLI Interface
-│   ├── core.py             # Main logic orchestration
-│   ├── parser.py           # AST parsing utilities
-│   ├── generator.py        # AI calls (OpenAI or local LLM)
-│   ├── inserter.py         # In-place code editing logic
-│   ├── utils.py            # Helpers
-├── tests/
-│   ├── test_parser.py
-│   ├── test_generator.py
-│   ├── test_inserter.py
-├── README.md
-├── pyproject.toml
-└── main.py                 # Entry point (optional)
+## Overview
+DocScribe is an AI-powered tool designed to automate the generation of docstrings and documentation for codebases. The primary goal is to enhance code readability and understandability with minimal human intervention.
+
+As AI becomes a common assistant in code generation, DocScribe extends this capability to cover documentation as well, eliminating repetitive manual work for developers.
+---

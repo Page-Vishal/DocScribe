@@ -1,3 +1,7 @@
 from docscribe import docscribe
 
-print(docscribe())
+
+def test():
+    pass
+
+docscribe('dscribe.py', markdown=False)
