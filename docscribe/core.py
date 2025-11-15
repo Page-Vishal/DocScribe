@@ -1,20 +1,11 @@
 from typing import Optional
-import ast
-import astor  # Install via: pip install astor
-import sys
+import ast, astor
 
-class DocstringAdder(ast.NodeTransformer):
-    def visit_FunctionDef(self, node):
-        # If the function doesn't have a docstring, add one
-        if not ast.get_docstring(node):
-            docstring_node = ast.Expr(value=ast.Constant(value="TODO: Add docstring"))
-            node.body.insert(0, docstring_node)
-        self.generic_visit(node)  # Process nested functions if any
-        return node
+from docscribe.models.docstring_adder import DocstringAdder
 
 # Main function to process file
 def process_file(
-    file_path: Optional[str] = "tests/test_cli.py", markdown: Optional[bool] = False
+    file_path: Optional[str] , markdown: Optional[bool] = False
 ):
     with open(file_path, 'r', encoding='utf-8') as f:
         source_code = f.read()

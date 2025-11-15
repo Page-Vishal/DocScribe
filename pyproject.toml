@@ -3,10 +3,19 @@ name = "docscribe"
 version = "0.1.0"
 description = "AI-powered docstring generator"
 authors = [{ name = "Vishal Sigdel" }]
-dependencies = []
+dependencies = [
+    "openai",
+    "python-dotenv",
+    "astor",
+]
 
 [project.scripts]
-docscribe = "cli.cli:main"
+docscribe = "docscribe.cli.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["docscribe"]
+include = ["docscribe*"]
+where = ["."]
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"

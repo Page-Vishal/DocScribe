@@ -1,0 +1,2 @@
+[console_scripts]
+docscribe = docscribe.cli.cli:main

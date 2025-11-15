@@ -1,3 +1,4 @@
+astor
 openai
 python-dotenv
--e.
+-e .

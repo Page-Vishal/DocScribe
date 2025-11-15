@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+docscribe/cli/__init__.py
+docscribe/cli/cli.py
+docscribe/docscribe.egg-info/PKG-INFO
+docscribe/docscribe.egg-info/SOURCES.txt
+docscribe/docscribe.egg-info/dependency_links.txt
+docscribe/docscribe.egg-info/entry_points.txt
+docscribe/docscribe.egg-info/top_level.txt
+docscribe/llm_client/client.py
+docscribe/models/docstring_adder.py
+docscribe/prompt/create_docstring.py
+tests/test_cli.py
+tests/test_docstr.py

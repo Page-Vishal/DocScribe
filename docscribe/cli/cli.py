@@ -1,6 +1,7 @@
 import argparse
-from core import process_file
-from llm_client.client import Settings
+import os
+from docscribe.core import process_file
+from docscribe.llm_client.client import Settings
 
 setting = Settings()
 
@@ -12,7 +13,6 @@ def main():
     parser.add_argument(
         "--fname",
         type=str,
-        default="tests/test_cli.py", # Remember to remove this
         help="Path to the Python file you want to process.",
     )
 
@@ -32,9 +32,22 @@ def main():
 
     args = parser.parse_args()
 
+    # If no arguments were provided, show help and exit
+    if not any([args.fname, args.make_md, args.apikeys]):
+        parser.print_help()
+        return
+
     if args.fname:
         # Process the file with the provided arguments
-        process_file(file_path=args.fname, markdown=args.make_md)
+        if not os.path.isfile(args.fname):
+            print(f"DocScribe: File not found -> {args.fname}")
+            return
+        try:
+            process_file(file_path=args.fname, markdown=args.make_md)
+        except RuntimeError as e:
+            # Likely missing API keys
+            print(str(e))
+            return
 
     if args.apikeys:
         setting.validate_all()

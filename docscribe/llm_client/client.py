@@ -18,22 +18,45 @@ class Settings:
 
         if self._initialized:
             return
-
-        self.groq_model = "llama3-70b-8192"
+        # Define models
+        self.openai_model = "gpt-4.1-mini-2024-07-18"
         self.gemini_model = "gemini-2.5-flash"
-        self.openai_model = "gpt-4o-mini-2024-07-18"
+        self.groq_model = "llama3-70b-8192"
 
-        self.groq_client = self._create_client(
-            "GROQ_API_KEY", "https://api.groq.com/openai/v1"
-        )
-        self.gemini_client = self._create_client(
-            "GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/"
-        )
-        self.openai_client = self._create_client(
-            "OPENAI_API_KEY", "https://api.openai.com/v1"
-        )
+        # Pick client based on priority
+        try:
+            #1 Openai
+            if os.getenv("OPENAI_API_KEY"):
+                self.client = self._create_client(
+                    "OPENAI_API_KEY", "https://api.openai.com/v1"
+                )
+                self.active_model = self.openai_model
+                self.active_provider = "openai"
 
-    def _create_client(self, env_key, base_url):
+            #2 Gemini
+            elif os.getenv("GEMINI_API_KEY"):
+                self.client = self._create_client(
+                    "GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/"
+                )
+                self.active_model = self.gemini_model
+                self.active_provider = "gemini"
+
+            # fallback to Groq
+            else:
+                self.client = self._create_client(
+                    "GROQ_API_KEY", "https://api.groq.com/openai/v1"
+                )
+                self.active_model = self.groq_model
+                self.active_provider = "groq"
+
+            self._initialized = True
+        except Exception as e:
+            print(f"DocScribe: Problem initializing API clients: {e}")
+
+    def get_llm(self):
+        return self.client, self.active_model, self.active_provider
+
+    def _create_client(self, env_key: str, base_url: str):
         api_key = os.getenv(env_key, None)
         if api_key:
             return OpenAI(api_key=api_key, base_url=base_url)
